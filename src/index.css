@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+@theme {
+  --color-jet: #0A0A0E;
+  --color-midnight: #0B132B;
+  --color-crimson: #E60012;
+  --color-crimson-bright: #FF1E2D;
+  --color-cyan-elec: #00E5FF;
+  --color-cobalt: #1E6BFF;
+  --color-pixel-gold: #FFD700;
+
+  --font-display: "Anton", "Chakra Petch", sans-serif;
+  --font-tactical: "Chakra Petch", sans-serif;
+  --font-pixel: "Press Start 2P", monospace;
+  --font-retro: "VT323", monospace;
+  --font-body: "Space Grotesk", sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --jet: #0A0A0E;
+  --midnight: #0B132B;
+  --crimson: #E60012;
+  --crimson-bright: #FF1E2D;
+  --cyan-elec: #00E5FF;
+  --cobalt: #1E6BFF;
+  --pixel-gold: #FFD700;
+}
+
+html {
+  background-color: var(--jet);
+  color: #ffffff;
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+body {
+  background:
+    radial-gradient(circle at 82% 12%, rgba(0, 229, 255, 0.12), transparent 40%),
+    radial-gradient(circle at 12% 35%, rgba(230, 0, 18, 0.14), transparent 42%),
+    linear-gradient(155deg, #0A0A0E 0%, #0B132B 52%, #0A0A0E 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Subtle comic halftone dot pattern */
+.bg-halftone {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.25px, transparent 1.25px);
+  background-size: 10px 10px;
+}
+
+.bg-halftone-crimson {
+  background-image: radial-gradient(rgba(255, 30, 45, 0.22) 1.5px, transparent 1.5px);
+  background-size: 8px 8px;
+}
+
+.bg-halftone-cyan {
+  background-image: radial-gradient(rgba(0, 229, 255, 0.18) 1.5px, transparent 1.5px);
+  background-size: 9px 9px;
+}
+
+/* Optional CRT scanline overlay */
+.crt-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(0, 0, 0, 0.22) 3px,
+    rgba(0, 0, 0, 0.22) 4px
+  );
+  pointer-events: none;
+}
+
+/* Razor-sharp pixel art SVGs */
+.pixel-art {
+  shape-rendering: crispEdges;
+  image-rendering: pixelated;
+}
+
+/* Persona 5 & P3R angled clip-paths */
+.clip-jagged-card {
+  clip-path: polygon(0 12px, 14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+}
+
+.clip-p3-shard {
+  clip-path: polygon(6% 0%, 100% 0%, 94% 100%, 0% 100%);
+}
+
+.clip-p5-tag {
+  clip-path: polygon(0 4px, 100% 0, 96% 100%, 2% 94%);
+}
+
+.clip-slash-banner {
+  clip-path: polygon(0 8%, 100% 0%, 98% 92%, 2% 100%);
+}
+
+.clip-calling-card {
+  clip-path: polygon(1% 3%, 99% 0%, 100% 96%, 0% 100%);
+}
+
+.clip-modal-angle {
+  clip-path: polygon(0 18px, 22px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 22px) 100%, 0 100%);
+}
+
+/* Hard comic offset drop shadows */
+.shadow-comic-crimson {
+  box-shadow: 6px 6px 0px #E60012;
+}
+
+.shadow-comic-cyan {
+  box-shadow: 6px 6px 0px #00E5FF;
+}
+
+.shadow-comic-white {
+  box-shadow: 5px 5px 0px #FFFFFF;
+}
+
+.shadow-comic-gold {
+  box-shadow: 6px 6px 0px #FFD700;
+}
+
+.shadow-comic-dark {
+  box-shadow: 8px 8px 0px #000000;
+}
+
+/* Text outlines & Persona kinetic styling */
+.text-stroke-white {
+  -webkit-text-stroke: 1.5px #ffffff;
+}
+
+.text-stroke-black {
+  -webkit-text-stroke: 2px #0A0A0E;
+}
+
+/* Custom pixel scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0A0E;
+  border-left: 1px solid rgba(0, 229, 255, 0.2);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #E60012 0%, #00E5FF 100%);
+  border: 2px solid #0A0A0E;
+}
+
+/* Pixel blink */
+@keyframes pixel-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.animate-pixel-blink {
+  animation: pixel-blink 1s steps(1, end) infinite;
+}
+
+/* Subtle cyan tactical sweep */
+@keyframes shard-float {
+  0%, 100% { transform: translateY(0px) skewX(-12deg); }
+  50% { transform: translateY(-6px) skewX(-12deg); }
+}
+
+.animate-shard-float {
+  animation: shard-float 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-pixel-blink,
+  .animate-shard-float {
+    animation: none !important;
+  }
+}
