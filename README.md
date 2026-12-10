@@ -1,6 +1,6 @@
 # Phantom Reload 8-Bit Portfolio
 
-A Persona 5 × Persona 3 Reload × 8-Bit portfolio built with **Vite**, **React**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, and **GSAP**.
+An 8-Bit portfolio built with **Vite**, **React**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, and **GSAP**.
 
 ## Customize Your Content
 
