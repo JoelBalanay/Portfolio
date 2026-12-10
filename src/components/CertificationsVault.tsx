@@ -123,7 +123,7 @@ export const CertificationsVault: React.FC = () => {
         </div>
 
         {/* Trophy Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {certifications.items.map((cert, idx) => {
             const style = rarityStyles[cert.rarity];
             return (

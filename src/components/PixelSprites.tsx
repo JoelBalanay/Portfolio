@@ -1,75 +1,29 @@
 import React from 'react';
+import {
+  PIXEL_AVATAR_HEIGHT,
+  PIXEL_AVATAR_LAYERS,
+  PIXEL_AVATAR_WIDTH,
+} from '../data/pixelAvatarSvg';
 import type { PixelSkillIconId, TrophyRarity } from '../data/portfolioData';
 
 /**
- * Custom 16x16 inline SVG Pixel-Art Protagonist Avatar
- * Phantom-Reload fusion: spiky jet-black hair, stark white phantom mask,
- * electric-cyan visor glint, and rebellious crimson coat collar.
+ * Crisp inline SVG recreation of Joel Pilapil Balanay II's 8-bit pixel-art portrait
+ * Rendered on an exact 94x128 pixel grid with zero external image dependencies.
  */
-export const PixelAvatar: React.FC<{ className?: string }> = ({ className = 'w-44 h-44' }) => (
+export const PixelAvatar: React.FC<{ className?: string }> = ({
+  className = 'w-full h-full',
+}) => (
   <svg
-    viewBox="0 0 16 16"
+    viewBox={`0 0 ${PIXEL_AVATAR_WIDTH} ${PIXEL_AVATAR_HEIGHT}`}
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
     className={`pixel-art ${className}`}
-    aria-label="8-bit Phantom Protagonist Avatar"
+    role="img"
+    aria-label="8-bit pixel-art portrait of Joel Pilapil Balanay II"
   >
-    {/* Deep midnight pixel backdrop */}
-    <rect width="16" height="16" fill="#0B132B" />
-    {/* Subtle cyan corner pixels */}
-    <rect x="0" y="0" width="2" height="1" fill="#00E5FF" />
-    <rect x="0" y="1" width="1" height="1" fill="#00E5FF" />
-    <rect x="14" y="0" width="2" height="1" fill="#E60012" />
-    <rect x="15" y="1" width="1" height="1" fill="#E60012" />
-
-    {/* Spiky Jet-Black Hair with Cobalt Highlights */}
-    <rect x="5" y="1" width="6" height="1" fill="#11131C" />
-    <rect x="3" y="2" width="10" height="2" fill="#11131C" />
-    <rect x="2" y="3" width="12" height="2" fill="#11131C" />
-    <rect x="2" y="5" width="2" height="3" fill="#11131C" />
-    <rect x="12" y="5" width="2" height="3" fill="#11131C" />
-    {/* Electric cyan hair sheen */}
-    <rect x="4" y="2" width="2" height="1" fill="#1E6BFF" />
-    <rect x="9" y="2" width="2" height="1" fill="#00E5FF" />
-    <rect x="3" y="4" width="2" height="1" fill="#1E6BFF" />
-
-    {/* Face */}
-    <rect x="4" y="5" width="8" height="5" fill="#F2D2BD" />
-    <rect x="5" y="10" width="6" height="1" fill="#E0B69C" />
-
-    {/* Stark White Phantom Mask across eyes */}
-    <rect x="3" y="6" width="10" height="2" fill="#FFFFFF" />
-    <rect x="4" y="5" width="3" height="1" fill="#FFFFFF" />
-    <rect x="9" y="5" width="3" height="1" fill="#FFFFFF" />
-    <rect x="7" y="8" width="2" height="1" fill="#FFFFFF" />
-
-    {/* Glowing Electric Cyan Eyes inside mask */}
-    <rect x="5" y="6" width="2" height="2" fill="#0A0A0E" />
-    <rect x="9" y="6" width="2" height="2" fill="#0A0A0E" />
-    <rect x="5" y="6" width="1" height="1" fill="#00E5FF" />
-    <rect x="10" y="6" width="1" height="1" fill="#00E5FF" />
-    <rect x="6" y="7" width="1" height="1" fill="#1E6BFF" />
-    <rect x="9" y="7" width="1" height="1" fill="#1E6BFF" />
-
-    {/* Confident smirk */}
-    <rect x="7" y="9" width="2" height="1" fill="#A65E4E" />
-    <rect x="9" y="9" width="1" height="1" fill="#C47B6A" />
-
-    {/* High Crimson Collar / Scarf */}
-    <rect x="3" y="11" width="10" height="2" fill="#E60012" />
-    <rect x="4" y="11" width="8" height="1" fill="#FF1E2D" />
-    <rect x="6" y="11" width="4" height="2" fill="#FFFFFF" />
-    <rect x="7" y="11" width="2" height="2" fill="#0A0A0E" />
-
-    {/* Tactical Coat Shoulders */}
-    <rect x="1" y="13" width="14" height="3" fill="#11131C" />
-    <rect x="2" y="13" width="3" height="3" fill="#1B2238" />
-    <rect x="11" y="13" width="3" height="3" fill="#1B2238" />
-    {/* Crimson lapel stripes & cyan badge */}
-    <rect x="5" y="13" width="1" height="3" fill="#E60012" />
-    <rect x="10" y="13" width="1" height="3" fill="#E60012" />
-    <rect x="12" y="14" width="2" height="1" fill="#00E5FF" />
-    <rect x="7" y="14" width="2" height="1" fill="#FFD700" />
+    {PIXEL_AVATAR_LAYERS.map((layer) => (
+      <path key={layer.fill} fill={layer.fill} d={layer.d} />
+    ))}
   </svg>
 );
 
