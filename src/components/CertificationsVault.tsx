@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -65,15 +66,27 @@ export const CertificationsVault: React.FC = () => {
     return () => ctx.revert();
   }, [prefersReduced]);
 
+  // Lock background scrolling & allow Escape key to close modal
   useEffect(() => {
     if (!activeCert) return;
+
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setActiveCert(null);
       }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+
+    return () => {
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [activeCert]);
 
   const openTrophy = (cert: CertificationItem) => {
@@ -189,144 +202,148 @@ export const CertificationsVault: React.FC = () => {
         </div>
       </div>
 
-      {/* Explosive RPG Victory-Screen Trophy Inspect Modal */}
-      <AnimatePresence>
-        {activeCert && (
-          <motion.div
-            key="trophy-modal-backdrop"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setActiveCert(null)}
-            className="fixed inset-0 z-50 bg-[#141218]/80 backdrop-blur-sm flex items-center justify-center p-4"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="trophy-modal-title"
-          >
-            <motion.div
-              key="trophy-modal-card"
-              initial={
-                prefersReduced
-                  ? { opacity: 0 }
-                  : { opacity: 0, scale: 0.72, rotate: -5, y: 30 }
-              }
-              animate={{ opacity: 1, scale: 1, rotate: 0, y: 0 }}
-              exit={
-                prefersReduced
-                  ? { opacity: 0 }
-                  : { opacity: 0, scale: 0.85, rotate: 3, y: 20 }
-              }
-              transition={{ type: 'spring', stiffness: 380, damping: 20 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-2xl bg-[#FFFDF5] text-[#141218] border-4 border-[#141218] clip-modal-angle shadow-[10px_10px_0_#FFE600] overflow-hidden"
-            >
-              {/* TV Color-Bar Top Trim */}
-              <div className="h-2.5 w-full p4g-tv-bars border-b-2 border-[#141218]" />
-
-              {/* Header */}
-              <div className="bg-[#141218] text-[#FFFDF5] px-6 py-4 flex items-center justify-between gap-4">
-                <div className="flex items-center gap-3">
-                  <PixelTrophy rarity={activeCert.rarity} className="w-10 h-10 shrink-0" />
-                  <div>
-                    <span className="font-[family-name:var(--font-pixel)] text-[9px] text-[#FFE600] block">
-                      TROPHY UNLOCKED // {activeCert.rarity} TIER
-                    </span>
-                    <span className="font-[family-name:var(--font-tactical)] text-xs text-[#00D4FF] font-bold tracking-widest">
-                      {activeCert.issuer} • {activeCert.date}
-                    </span>
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    sfx.playSelect();
-                    setActiveCert(null);
-                  }}
-                  aria-label="Close Trophy Modal"
-                  className="bg-[#FFE600] text-[#141218] hover:bg-[#FF2E88] hover:text-white border-2 border-[#FFFDF5] p-1.5 transition-colors cursor-pointer"
+      {/* Explosive RPG Victory-Screen Trophy Inspect Modal (Portaled to body so nothing can overlap it) */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {activeCert && (
+              <motion.div
+                key="trophy-modal-backdrop"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setActiveCert(null)}
+                className="fixed inset-0 z-[100] bg-[#141218]/80 backdrop-blur-sm flex items-center justify-center p-4 overscroll-contain"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="trophy-modal-title"
+              >
+                <motion.div
+                  key="trophy-modal-card"
+                  initial={
+                    prefersReduced
+                      ? { opacity: 0 }
+                      : { opacity: 0, scale: 0.72, rotate: -5, y: 30 }
+                  }
+                  animate={{ opacity: 1, scale: 1, rotate: 0, y: 0 }}
+                  exit={
+                    prefersReduced
+                      ? { opacity: 0 }
+                      : { opacity: 0, scale: 0.85, rotate: 3, y: 20 }
+                  }
+                  transition={{ type: 'spring', stiffness: 380, damping: 20 }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-[#FFFDF5] text-[#141218] border-4 border-[#141218] clip-modal-angle shadow-[10px_10px_0_#FFE600]"
                 >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
+                  {/* TV Color-Bar Top Trim */}
+                  <div className="h-2.5 w-full p4g-tv-bars border-b-2 border-[#141218]" />
 
-              {/* Body */}
-              <div className="p-6 sm:p-8 space-y-5 bg-halftone-dark">
-                <div>
-                  <h3
-                    id="trophy-modal-title"
-                    className="font-[family-name:var(--font-display)] text-3xl sm:text-4xl text-[#141218] tracking-wider uppercase"
-                  >
-                    {activeCert.title}
-                  </h3>
-                  <div className="mt-2 flex flex-wrap items-center gap-2">
-                    <span className="bg-[#FFE600] border-2 border-[#141218] text-[#141218] font-[family-name:var(--font-pixel)] text-[9px] px-2.5 py-1">
-                      {activeCert.xpReward}
-                    </span>
-                    <span className="bg-[#141218] text-[#00D4FF] font-[family-name:var(--font-pixel)] text-[9px] px-2.5 py-1">
-                      CREDENTIAL: {activeCert.credentialId}
-                    </span>
-                  </div>
-                </div>
+                  {/* Header */}
+                  <div className="bg-[#141218] text-[#FFFDF5] px-6 py-4 flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-3">
+                      <PixelTrophy rarity={activeCert.rarity} className="w-10 h-10 shrink-0" />
+                      <div>
+                        <span className="font-[family-name:var(--font-pixel)] text-[9px] text-[#FFE600] block">
+                          TROPHY UNLOCKED // {activeCert.rarity} TIER
+                        </span>
+                        <span className="font-[family-name:var(--font-tactical)] text-xs text-[#00D4FF] font-bold tracking-widest">
+                          {activeCert.issuer} • {activeCert.date}
+                        </span>
+                      </div>
+                    </div>
 
-                <p className="text-sm sm:text-base text-[#141218] font-medium leading-relaxed">
-                  {activeCert.summary}
-                </p>
-
-                <div className="bg-[#FFE600]/25 border-2 border-[#141218] border-l-8 border-l-[#FF2E88] p-4 space-y-2.5">
-                  <div className="font-[family-name:var(--font-pixel)] text-[9px] text-[#141218]">
-                    VERIFIED COMPETENCIES
-                  </div>
-                  <ul className="space-y-2 text-xs sm:text-sm text-[#141218] font-medium">
-                    {activeCert.details.map((line, i) => (
-                      <li key={i} className="flex items-start gap-2">
-                        <span className="text-[#FF2E88] font-black">▸</span>
-                        <span>{line}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="flex flex-wrap gap-2">
-                  {activeCert.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="font-[family-name:var(--font-tactical)] text-xs font-bold tracking-wider px-3 py-1 bg-[#141218] text-[#FFE600]"
+                    <button
+                      type="button"
+                      onClick={() => {
+                        sfx.playSelect();
+                        setActiveCert(null);
+                      }}
+                      aria-label="Close Trophy Modal"
+                      className="bg-[#FFE600] text-[#141218] hover:bg-[#FF2E88] hover:text-white border-2 border-[#FFFDF5] p-1.5 transition-colors cursor-pointer"
                     >
-                      #{tag}
-                    </span>
-                  ))}
-                </div>
+                      <X className="w-5 h-5" />
+                    </button>
+                  </div>
 
-                <div className="pt-3 flex flex-wrap items-center justify-between gap-3 border-t-2 border-[#141218]/20">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      sfx.playSelect();
-                      setActiveCert(null);
-                    }}
-                    className="font-[family-name:var(--font-pixel)] text-[10px] text-[#141218] hover:bg-[#141218] hover:text-[#FFE600] px-4 py-2.5 border-2 border-[#141218] transition-colors cursor-pointer"
-                  >
-                    [ CLOSE ]
-                  </button>
+                  {/* Body */}
+                  <div className="p-6 sm:p-8 space-y-5 bg-halftone-dark">
+                    <div>
+                      <h3
+                        id="trophy-modal-title"
+                        className="font-[family-name:var(--font-display)] text-3xl sm:text-4xl text-[#141218] tracking-wider uppercase"
+                      >
+                        {activeCert.title}
+                      </h3>
+                      <div className="mt-2 flex flex-wrap items-center gap-2">
+                        <span className="bg-[#FFE600] border-2 border-[#141218] text-[#141218] font-[family-name:var(--font-pixel)] text-[9px] px-2.5 py-1">
+                          {activeCert.xpReward}
+                        </span>
+                        <span className="bg-[#141218] text-[#00D4FF] font-[family-name:var(--font-pixel)] text-[9px] px-2.5 py-1">
+                          CREDENTIAL: {activeCert.credentialId}
+                        </span>
+                      </div>
+                    </div>
 
-                  <a
-                    href={activeCert.credentialUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={() => sfx.playSelect()}
-                    onMouseEnter={() => sfx.playHover()}
-                    className="inline-flex items-center gap-2 bg-[#FF2E88] text-white font-[family-name:var(--font-display)] text-lg tracking-wider px-6 py-2.5 -skew-x-12 border-[3px] border-[#141218] shadow-p4-ink hover:bg-[#00D4FF] hover:text-[#141218] transition-colors"
-                  >
-                    <span className="skew-x-12">VIEW CREDENTIAL</span>
-                    <ExternalLink className="w-4 h-4 skew-x-12" />
-                  </a>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
+                    <p className="text-sm sm:text-base text-[#141218] font-medium leading-relaxed">
+                      {activeCert.summary}
+                    </p>
+
+                    <div className="bg-[#FFE600]/25 border-2 border-[#141218] border-l-8 border-l-[#FF2E88] p-4 space-y-2.5">
+                      <div className="font-[family-name:var(--font-pixel)] text-[9px] text-[#141218]">
+                        VERIFIED COMPETENCIES
+                      </div>
+                      <ul className="space-y-2 text-xs sm:text-sm text-[#141218] font-medium">
+                        {activeCert.details.map((line, i) => (
+                          <li key={i} className="flex items-start gap-2">
+                            <span className="text-[#FF2E88] font-black">▸</span>
+                            <span>{line}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="flex flex-wrap gap-2">
+                      {activeCert.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="font-[family-name:var(--font-tactical)] text-xs font-bold tracking-wider px-3 py-1 bg-[#141218] text-[#FFE600]"
+                        >
+                          #{tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="pt-3 flex flex-wrap items-center justify-between gap-3 border-t-2 border-[#141218]/20">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          sfx.playSelect();
+                          setActiveCert(null);
+                        }}
+                        className="font-[family-name:var(--font-pixel)] text-[10px] text-[#141218] hover:bg-[#141218] hover:text-[#FFE600] px-4 py-2.5 border-2 border-[#141218] transition-colors cursor-pointer"
+                      >
+                        [ CLOSE ]
+                      </button>
+
+                      <a
+                        href={activeCert.credentialUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={() => sfx.playSelect()}
+                        onMouseEnter={() => sfx.playHover()}
+                        className="inline-flex items-center gap-2 bg-[#FF2E88] text-white font-[family-name:var(--font-display)] text-lg tracking-wider px-6 py-2.5 -skew-x-12 border-[3px] border-[#141218] shadow-p4-ink hover:bg-[#00D4FF] hover:text-[#141218] transition-colors"
+                      >
+                        <span className="skew-x-12">VIEW CREDENTIAL</span>
+                        <ExternalLink className="w-4 h-4 skew-x-12" />
+                      </a>
+                    </div>
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body,
         )}
-      </AnimatePresence>
     </section>
   );
 };
