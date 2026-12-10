@@ -15,7 +15,6 @@ gsap.registerPlugin(ScrollTrigger);
 
 const CATEGORIES: SkillCategory[] = ['ALL', 'FRONTEND', 'BACKEND', 'DESIGN', 'SYSTEMS'];
 
-/** Helper to compute pentagon radar vertex coordinates */
 function getRadarPoint(index: number, total: number, radius: number, cx: number, cy: number) {
   const angle = (Math.PI * 2 * index) / total - Math.PI / 2;
   return {
@@ -24,7 +23,7 @@ function getRadarPoint(index: number, total: number, radius: number, cx: number,
   };
 }
 
-/** Segmented 8-Bit EXP Bar that ticks up rapidly like a post-battle RPG screen */
+/** Segmented 8-Bit EXP Bar — Cohesive Electric Cyan with Mastery Gold Cap */
 const SegmentedExpBar: React.FC<{ exp: number; active: boolean }> = ({ exp, active }) => {
   const prefersReduced = useReducedMotion();
   const totalSegments = 10;
@@ -55,15 +54,13 @@ const SegmentedExpBar: React.FC<{ exp: number; active: boolean }> = ({ exp, acti
         const isLit = idx < filled;
         const colorClass =
           idx >= 8
-            ? 'bg-[#FFD700] border-[#FFD700]'
-            : idx >= 5
-              ? 'bg-[#00E5FF] border-[#00E5FF]'
-              : 'bg-[#FF1E2D] border-[#FF1E2D]';
+            ? 'bg-[#F5C451] border-[#F5C451]'
+            : 'bg-[#00D8FF] border-[#00D8FF]';
         return (
           <span
             key={idx}
-            className={`h-3 flex-1 border transition-all duration-100 ${
-              isLit ? `${colorClass} shadow-[0_0_6px_rgba(0,229,255,0.45)]` : 'bg-white/5 border-white/20'
+            className={`h-2.5 flex-1 border transition-all duration-100 ${
+              isLit ? colorClass : 'bg-white/5 border-white/15'
             }`}
           />
         );
@@ -90,17 +87,17 @@ const SkillCard: React.FC<{ skill: SkillLoadoutItem; index: number }> = ({ skill
         damping: 24,
         delay: prefersReduced ? 0 : Math.min(index * 0.04, 0.25),
       }}
-      whileHover={prefersReduced ? undefined : { y: -5, rotate: -0.6 }}
+      whileHover={prefersReduced ? undefined : { y: -4 }}
       onMouseEnter={() => sfx.playHover()}
-      className="group relative bg-[#0A0A0E]/95 border-2 border-white/20 hover:border-[#00E5FF] p-5 clip-jagged-card shadow-[5px_5px_0_#E60012] hover:shadow-[6px_6px_0_#00E5FF] transition-all"
+      className="group relative bg-[#111420] border border-white/15 hover:border-[#00D8FF]/70 p-5 clip-jagged-card shadow-comic-dark transition-all"
     >
       <div className="flex items-start justify-between gap-3 mb-3">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 bg-[#0B132B] border-2 border-[#00E5FF]/60 flex items-center justify-center shrink-0 group-hover:border-[#FFD700] transition-colors">
+          <div className="w-11 h-11 bg-[#161B2C] border border-white/15 flex items-center justify-center shrink-0 group-hover:border-[#00D8FF]/60 transition-colors">
             <PixelSkillIcon icon={skill.icon} className="w-7 h-7" />
           </div>
           <div>
-            <span className="inline-block font-[family-name:var(--font-pixel)] text-[8px] text-[#00E5FF] tracking-wider">
+            <span className="inline-block font-[family-name:var(--font-pixel)] text-[8px] text-[#00D8FF] tracking-wider">
               {skill.tag}
             </span>
             <h4 className="font-[family-name:var(--font-tactical)] font-bold text-base sm:text-lg text-white tracking-wide leading-tight mt-0.5">
@@ -114,12 +111,12 @@ const SkillCard: React.FC<{ skill: SkillLoadoutItem; index: number }> = ({ skill
         </span>
       </div>
 
-      <p className="text-xs sm:text-sm text-white/75 leading-relaxed mb-4">{skill.description}</p>
+      <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">{skill.description}</p>
 
       <div className="space-y-1.5">
         <div className="flex items-center justify-between font-[family-name:var(--font-pixel)] text-[8px]">
-          <span className="text-[#FFD700]">EXP GAUGE</span>
-          <span className="text-white/90">{skill.exp} / 100</span>
+          <span className="text-slate-400">EXP GAUGE</span>
+          <span className="text-white">{skill.exp} / 100</span>
         </div>
         <SegmentedExpBar exp={skill.exp} active={inView} />
       </div>
@@ -142,13 +139,12 @@ export const CapabilitiesRadar: React.FC = () => {
 
   const { capabilities } = portfolioData;
 
-  // GSAP ScrollTrigger Cut-In Section Banner
   useEffect(() => {
     if (prefersReduced || !bannerRef.current) return;
     const ctx = gsap.context(() => {
       gsap.fromTo(
         bannerRef.current,
-        { x: -120, opacity: 0, skewX: -18 },
+        { x: -100, opacity: 0, skewX: -14 },
         {
           x: 0,
           opacity: 1,
@@ -166,7 +162,6 @@ export const CapabilitiesRadar: React.FC = () => {
     return () => ctx.revert();
   }, [prefersReduced]);
 
-  // Animate Radar Chart outward from center on scroll
   useEffect(() => {
     if (!radarInView) return;
     if (prefersReduced) {
@@ -190,7 +185,6 @@ export const CapabilitiesRadar: React.FC = () => {
       ? capabilities.skills
       : capabilities.skills.filter((s) => s.category === activeCategory);
 
-  // SVG Radar Geometry
   const cx = 200;
   const cy = 190;
   const maxR = 112;
@@ -212,13 +206,13 @@ export const CapabilitiesRadar: React.FC = () => {
       className="relative py-20 lg:py-28 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Scroll Cut-In Section Banner */}
+        {/* Unified Scroll Cut-In Section Banner */}
         <div ref={bannerRef} className="mb-12 lg:mb-16">
-          <div className="relative inline-block bg-[#E60012] border-2 border-white px-7 sm:px-10 pt-6 pb-5 clip-slash-banner shadow-[8px_8px_0_#00E5FF]">
-            <div className="font-[family-name:var(--font-pixel)] text-[9px] sm:text-[10px] text-[#FFD700] tracking-widest mb-1">
+          <div className="relative inline-block bg-[#E60012] border border-white/80 px-7 sm:px-10 pt-6 pb-5 clip-slash-banner shadow-comic-dark">
+            <div className="font-[family-name:var(--font-pixel)] text-[9px] sm:text-[10px] text-white/90 tracking-widest mb-1">
               {capabilities.bannerCode}
             </div>
-            <h2 className="font-[family-name:var(--font-display)] text-4xl sm:text-6xl text-white tracking-wider uppercase drop-shadow-[4px_4px_0_#0A0A0E]">
+            <h2 className="font-[family-name:var(--font-display)] text-4xl sm:text-6xl text-white tracking-wider uppercase drop-shadow-[3px_3px_0_#0A0B10]">
               {capabilities.bannerTitle}
             </h2>
             <p className="font-[family-name:var(--font-tactical)] text-xs sm:text-sm font-bold text-white/90 tracking-[0.2em] uppercase mt-1">
@@ -232,21 +226,20 @@ export const CapabilitiesRadar: React.FC = () => {
           {/* Persona 5-Axis Social Stat Radar */}
           <div
             ref={radarContainerRef}
-            className="lg:col-span-5 bg-[#0B132B]/90 border-2 border-[#00E5FF] p-6 clip-jagged-card shadow-[8px_8px_0_#E60012] bg-halftone-cyan"
+            className="lg:col-span-5 bg-[#111420] border border-white/15 p-6 clip-jagged-card shadow-comic-dark"
           >
-            <div className="flex items-center justify-between border-b border-[#00E5FF]/30 pb-3 mb-4">
+            <div className="flex items-center justify-between border-b border-white/12 pb-3 mb-4">
               <div>
                 <h3 className="font-[family-name:var(--font-display)] text-2xl tracking-wider text-white">
                   {capabilities.radarTitle}
                 </h3>
-                <p className="font-[family-name:var(--font-pixel)] text-[8px] text-[#00E5FF] mt-1">
+                <p className="font-[family-name:var(--font-pixel)] text-[8px] text-[#00D8FF] mt-1">
                   {capabilities.radarSubtitle}
                 </p>
               </div>
-              <PixelStar className="w-6 h-6 shrink-0" color="#00E5FF" />
+              <PixelStar className="w-5 h-5 shrink-0" color="#00D8FF" />
             </div>
 
-            {/* Interactive SVG Radar */}
             <div className="relative flex justify-center my-2">
               <svg
                 viewBox="0 0 400 380"
@@ -256,11 +249,11 @@ export const CapabilitiesRadar: React.FC = () => {
               >
                 <defs>
                   <linearGradient id="radarFill" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#00E5FF" stopOpacity="0.62" />
-                    <stop offset="100%" stopColor="#1E6BFF" stopOpacity="0.32" />
+                    <stop offset="0%" stopColor="#00D8FF" stopOpacity="0.48" />
+                    <stop offset="100%" stopColor="#1E6BFF" stopOpacity="0.22" />
                   </linearGradient>
                   <filter id="cyanGlow" x="-20%" y="-20%" width="140%" height="140%">
-                    <feGaussianBlur stdDeviation="3.5" result="blur" />
+                    <feGaussianBlur stdDeviation="3" result="blur" />
                     <feMerge>
                       <feMergeNode in="blur" />
                       <feMergeNode in="SourceGraphic" />
@@ -268,7 +261,6 @@ export const CapabilitiesRadar: React.FC = () => {
                   </filter>
                 </defs>
 
-                {/* Concentric Pentagon Grid */}
                 {levels.map((lvl) => {
                   const pts = stats
                     .map((_, idx) => {
@@ -280,15 +272,14 @@ export const CapabilitiesRadar: React.FC = () => {
                     <polygon
                       key={lvl}
                       points={pts}
-                      fill={lvl === 1 ? 'rgba(10,10,14,0.65)' : 'none'}
-                      stroke={lvl === 1 ? '#00E5FF' : 'rgba(255,255,255,0.18)'}
-                      strokeWidth={lvl === 1 ? 1.8 : 1}
+                      fill={lvl === 1 ? 'rgba(10,11,16,0.65)' : 'none'}
+                      stroke={lvl === 1 ? 'rgba(0, 216, 255, 0.55)' : 'rgba(255,255,255,0.12)'}
+                      strokeWidth={lvl === 1 ? 1.5 : 1}
                       strokeDasharray={lvl === 1 ? undefined : '4 3'}
                     />
                   );
                 })}
 
-                {/* Axis Spokes */}
                 {stats.map((stat, idx) => {
                   const outer = getRadarPoint(idx, stats.length, maxR, cx, cy);
                   return (
@@ -298,22 +289,20 @@ export const CapabilitiesRadar: React.FC = () => {
                       y1={cy}
                       x2={outer.x}
                       y2={outer.y}
-                      stroke="rgba(0, 229, 255, 0.28)"
+                      stroke="rgba(255, 255, 255, 0.14)"
                       strokeWidth="1"
                     />
                   );
                 })}
 
-                {/* Animated Stat Polygon */}
                 <polygon
                   points={dataPolygonPoints}
                   fill="url(#radarFill)"
-                  stroke="#00E5FF"
-                  strokeWidth="2.8"
+                  stroke="#00D8FF"
+                  strokeWidth="2.5"
                   filter="url(#cyanGlow)"
                 />
 
-                {/* Interactive Vertex Nodes & Labels */}
                 {stats.map((stat, idx) => {
                   const r = (stat.value / 100) * maxR * radarProgress;
                   const nodePt = getRadarPoint(idx, stats.length, r, cx, cy);
@@ -336,8 +325,8 @@ export const CapabilitiesRadar: React.FC = () => {
                       <circle
                         cx={nodePt.x}
                         cy={nodePt.y}
-                        r={isSelected ? 7 : 5}
-                        fill={isSelected ? '#FFD700' : '#FF1E2D'}
+                        r={isSelected ? 6.5 : 4.5}
+                        fill={isSelected ? '#E60012' : '#00D8FF'}
                         stroke="#FFFFFF"
                         strokeWidth="2"
                       />
@@ -347,7 +336,7 @@ export const CapabilitiesRadar: React.FC = () => {
                         textAnchor="middle"
                         dominantBaseline="middle"
                         className="font-[family-name:var(--font-tactical)] font-bold text-[11px] uppercase tracking-wider"
-                        fill={isSelected ? '#FFD700' : '#FFFFFF'}
+                        fill={isSelected ? '#00D8FF' : '#E2E8F0'}
                       >
                         {stat.axis}
                       </text>
@@ -357,7 +346,7 @@ export const CapabilitiesRadar: React.FC = () => {
                         textAnchor="middle"
                         dominantBaseline="middle"
                         className="font-[family-name:var(--font-pixel)] text-[8px]"
-                        fill="#00E5FF"
+                        fill="#94A3B8"
                       >
                         {stat.value}
                       </text>
@@ -368,16 +357,16 @@ export const CapabilitiesRadar: React.FC = () => {
             </div>
 
             {/* Selected Stat Inspector Box */}
-            <div className="mt-3 bg-[#0A0A0E] border-2 border-white/20 p-4 shadow-[4px_4px_0_#00E5FF]">
+            <div className="mt-3 bg-[#161B2C] border border-white/15 border-l-4 border-l-[#00D8FF] p-4">
               <div className="flex items-center justify-between gap-2 mb-1.5">
                 <span className="font-[family-name:var(--font-display)] text-xl text-white tracking-wider">
                   {selectedStat.axis}
                 </span>
-                <span className="bg-[#FFD700] text-[#0A0A0E] font-[family-name:var(--font-pixel)] text-[9px] px-2 py-1">
+                <span className="bg-[#0A0B10] border border-[#00D8FF]/60 text-[#00D8FF] font-[family-name:var(--font-pixel)] text-[9px] px-2 py-1">
                   {selectedStat.rank} // {selectedStat.value}
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                 {selectedStat.description}
               </p>
             </div>
@@ -390,7 +379,6 @@ export const CapabilitiesRadar: React.FC = () => {
                 {capabilities.loadoutTitle}
               </h3>
 
-              {/* Filter Tabs */}
               <div className="flex flex-wrap gap-2" role="tablist" aria-label="Skill category filter">
                 {CATEGORIES.map((cat) => {
                   const isActive = activeCategory === cat;
@@ -405,10 +393,10 @@ export const CapabilitiesRadar: React.FC = () => {
                         setActiveCategory(cat);
                       }}
                       onMouseEnter={() => sfx.playHover()}
-                      className={`font-[family-name:var(--font-pixel)] text-[9px] px-3 py-2 -skew-x-12 border-2 transition-all cursor-pointer ${
+                      className={`font-[family-name:var(--font-pixel)] text-[9px] px-3 py-2 -skew-x-12 border transition-all cursor-pointer ${
                         isActive
-                          ? 'bg-[#E60012] border-white text-white shadow-[3px_3px_0_#00E5FF]'
-                          : 'bg-[#0B132B] border-white/25 text-white/75 hover:border-[#00E5FF] hover:text-[#00E5FF]'
+                          ? 'bg-[#E60012] border-white/80 text-white'
+                          : 'bg-[#111420] border-white/20 text-slate-300 hover:border-[#00D8FF]/70 hover:text-[#00D8FF]'
                       }`}
                     >
                       <span className="inline-block skew-x-12">{cat}</span>
