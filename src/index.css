@@ -1,15 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --color-jet: #0A0B10;
-  --color-surface: #111420;
-  --color-surface-alt: #161B2C;
-  --color-midnight: #0E1322;
-  --color-crimson: #E60012;
-  --color-crimson-bright: #FF2438;
-  --color-cyan-elec: #00D8FF;
-  --color-cobalt: #1E6BFF;
-  --color-pixel-gold: #F5C451;
+  --color-p4-yellow: #FFE600;
+  --color-p4-gold: #FFC700;
+  --color-p4-ink: #141218;
+  --color-p4-paper: #FFFDF5;
+  --color-p4-cyan: #00D4FF;
+  --color-p4-magenta: #FF2E88;
+  --color-p4-lime: #4CE64C;
+  --color-p4-orange: #FF6B1A;
+  --color-p4-indigo: #1D1A4B;
+  --color-p4-royal: #2244C8;
 
   --font-display: "Anton", "Chakra Petch", sans-serif;
   --font-tactical: "Chakra Petch", sans-serif;
@@ -19,59 +20,29 @@
 }
 
 :root {
-  color-scheme: dark;
-  --jet: #0A0B10;
-  --surface: #111420;
-  --midnight: #0E1322;
-  --crimson: #E60012;
-  --crimson-bright: #FF2438;
-  --cyan-elec: #00D8FF;
-  --cobalt: #1E6BFF;
-  --pixel-gold: #F5C451;
+  color-scheme: light dark;
+  --p4-yellow: #FFE600;
+  --p4-gold: #FFC700;
+  --p4-ink: #141218;
+  --p4-paper: #FFFDF5;
+  --p4-cyan: #00D4FF;
+  --p4-magenta: #FF2E88;
+  --p4-lime: #4CE64C;
+  --p4-orange: #FF6B1A;
 }
 
 html {
-  background-color: var(--jet);
-  color: #f8fafc;
+  background-color: #141218;
+  color: #141218;
   font-family: var(--font-body);
   overflow-x: hidden;
+  scroll-behavior: smooth;
 }
 
 body {
-  background:
-    radial-gradient(circle at 85% 8%, rgba(0, 216, 255, 0.06), transparent 36%),
-    radial-gradient(circle at 10% 25%, rgba(230, 0, 18, 0.07), transparent 38%),
-    linear-gradient(180deg, #0A0B10 0%, #0E1322 50%, #0A0B10 100%);
+  background-color: #FFE600;
   min-height: 100vh;
   overflow-x: hidden;
-}
-
-/* Subtle comic halftone dot texture */
-.bg-halftone {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 12px 12px;
-}
-
-.bg-halftone-crimson {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1.25px, transparent 1.25px);
-  background-size: 10px 10px;
-}
-
-.bg-halftone-cyan {
-  background-image: radial-gradient(rgba(0, 216, 255, 0.06) 1.25px, transparent 1.25px);
-  background-size: 12px 12px;
-}
-
-/* Optional CRT scanline overlay */
-.crt-scanlines {
-  background: repeating-linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0) 0px,
-    rgba(255, 255, 255, 0) 2px,
-    rgba(0, 0, 0, 0.22) 3px,
-    rgba(0, 0, 0, 0.22) 4px
-  );
-  pointer-events: none;
 }
 
 /* Razor-sharp pixel art SVGs */
@@ -80,80 +51,183 @@ body {
   image-rendering: pixelated;
 }
 
-/* Persona 5 & P3R angled clip-paths */
+/* Persona 4 Golden TV Color Bars Strip */
+.p4g-tv-bars {
+  background: linear-gradient(
+    90deg,
+    #FFFFFF 0% 14.28%,
+    #FFE600 14.28% 28.56%,
+    #00D4FF 28.56% 42.84%,
+    #4CE64C 42.84% 57.12%,
+    #FF2E88 57.12% 71.4%,
+    #FF3B30 71.4% 85.68%,
+    #2244C8 85.68% 100%
+  );
+}
+
+/* Retro 8-bit Checkerboard Strip */
+.p4g-checker {
+  background-image:
+    linear-gradient(45deg, #141218 25%, transparent 25%),
+    linear-gradient(-45deg, #141218 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #141218 75%),
+    linear-gradient(-45deg, transparent 75%, #141218 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+/* Pop Halftone Dots */
+.bg-halftone-dark {
+  background-image: radial-gradient(rgba(20, 18, 24, 0.14) 1.5px, transparent 1.5px);
+  background-size: 10px 10px;
+}
+
+.bg-halftone-light {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.5px, transparent 1.5px);
+  background-size: 10px 10px;
+}
+
+/* Optional CRT Scanlines */
+.crt-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(20, 18, 24, 0.18) 3px,
+    rgba(20, 18, 24, 0.18) 4px
+  );
+  pointer-events: none;
+}
+
+/* Playful Persona 4 Golden Angled Clip-Paths */
 .clip-jagged-card {
-  clip-path: polygon(0 12px, 12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+  clip-path: polygon(0 10px, 10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
 }
 
-.clip-p3-shard {
-  clip-path: polygon(6% 0%, 100% 0%, 94% 100%, 0% 100%);
-}
-
-.clip-p5-tag {
-  clip-path: polygon(0 4px, 100% 0, 96% 100%, 2% 94%);
-}
-
-.clip-slash-banner {
+.clip-p4-banner {
   clip-path: polygon(0 8%, 100% 0%, 98% 92%, 2% 100%);
 }
 
-.clip-calling-card {
-  clip-path: polygon(1% 3%, 99% 0%, 100% 96%, 0% 100%);
+.clip-p4-tag {
+  clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
 }
 
 .clip-modal-angle {
-  clip-path: polygon(0 16px, 18px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 18px) 100%, 0 100%);
+  clip-path: polygon(0 16px, 16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%);
 }
 
-/* Disciplined offset shadows */
-.shadow-comic-crimson {
-  box-shadow: 6px 6px 0px #E60012;
+/* Chunky Pop-Art Ink Shadows */
+.shadow-p4-ink {
+  box-shadow: 6px 6px 0px #141218;
 }
 
-.shadow-comic-cyan {
-  box-shadow: 6px 6px 0px #00D8FF;
+.shadow-p4-ink-lg {
+  box-shadow: 9px 9px 0px #141218;
 }
 
-.shadow-comic-dark {
-  box-shadow: 6px 6px 0px #050609;
+.shadow-p4-yellow {
+  box-shadow: 6px 6px 0px #FFE600;
 }
 
-/* Custom sleek scrollbar */
+.shadow-p4-cyan {
+  box-shadow: 6px 6px 0px #00D4FF;
+}
+
+.shadow-p4-magenta {
+  box-shadow: 6px 6px 0px #FF2E88;
+}
+
+/* Custom vibrant scrollbar */
 ::-webkit-scrollbar {
-  width: 9px;
+  width: 11px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0A0B10;
+  background: #141218;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #272E45;
-  border: 2px solid #0A0B10;
+  background: #FFE600;
+  border: 2px solid #141218;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #E60012;
+  background: #FF2E88;
 }
 
-/* Pixel blink */
+/* Animated 8-bit Background Keyframes */
 @keyframes pixel-blink {
   0%, 49% { opacity: 1; }
   50%, 100% { opacity: 0; }
+}
+
+@keyframes pixel-drift-right {
+  0% { transform: translateX(-12%); }
+  100% { transform: translateX(112%); }
+}
+
+@keyframes pixel-drift-left {
+  0% { transform: translateX(112%); }
+  100% { transform: translateX(-12%); }
+}
+
+@keyframes pixel-bob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pixel-spin-slow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes pixel-grid-scroll {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 40px; }
+}
+
+@keyframes pixel-twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+@keyframes pixel-float-up {
+  0% { transform: translateY(20px) rotate(0deg); opacity: 0; }
+  20% { opacity: 0.9; }
+  80% { opacity: 0.9; }
+  100% { transform: translateY(-110px) rotate(12deg); opacity: 0; }
 }
 
 .animate-pixel-blink {
   animation: pixel-blink 1s steps(1, end) infinite;
 }
 
-/* Subtle tactical float */
-@keyframes shard-float {
-  0%, 100% { transform: translateY(0px) skewX(-12deg); }
-  50% { transform: translateY(-5px) skewX(-12deg); }
+.animate-pixel-drift-right {
+  animation: pixel-drift-right 28s linear infinite;
 }
 
-.animate-shard-float {
-  animation: shard-float 4.5s ease-in-out infinite;
+.animate-pixel-drift-left {
+  animation: pixel-drift-left 34s linear infinite;
+}
+
+.animate-pixel-bob {
+  animation: pixel-bob 3.2s steps(6, end) infinite;
+}
+
+.animate-pixel-spin-slow {
+  animation: pixel-spin-slow 24s linear infinite;
+}
+
+.animate-pixel-grid-scroll {
+  animation: pixel-grid-scroll 2.2s linear infinite;
+}
+
+.animate-pixel-twinkle {
+  animation: pixel-twinkle 1.8s steps(3, end) infinite;
+}
+
+.animate-pixel-float-up {
+  animation: pixel-float-up 6.5s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -161,7 +235,13 @@ body {
     scroll-behavior: auto;
   }
   .animate-pixel-blink,
-  .animate-shard-float {
+  .animate-pixel-drift-right,
+  .animate-pixel-drift-left,
+  .animate-pixel-bob,
+  .animate-pixel-spin-slow,
+  .animate-pixel-grid-scroll,
+  .animate-pixel-twinkle,
+  .animate-pixel-float-up {
     animation: none !important;
   }
 }

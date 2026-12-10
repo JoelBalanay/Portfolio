@@ -39,43 +39,14 @@ export const NavbarHUD: React.FC<NavbarHUDProps> = ({
     }
   };
 
-  const renderRansomLabel = (label: string, highlightIndex: number, isActive: boolean) => {
-    return (
-      <span className="inline-flex items-center tracking-wider">
-        {label.split('').map((char, idx) => {
-          if (char === ' ') {
-            return (
-              <span key={idx} className="w-1.5 inline-block">
-                &nbsp;
-              </span>
-            );
-          }
-          const isRansom = isActive && idx === highlightIndex;
-          return (
-            <span
-              key={idx}
-              className={
-                isRansom
-                  ? 'inline-block bg-white text-[#0A0B10] px-1 -mx-0.5 -rotate-3 font-black'
-                  : 'inline-block'
-              }
-            >
-              {char}
-            </span>
-          );
-        })}
-      </span>
-    );
-  };
-
   return (
     <header className="fixed top-0 inset-x-0 z-40 px-3 sm:px-6 pt-3 pointer-events-none">
       <div className="max-w-7xl mx-auto pointer-events-auto">
-        <div className="relative flex items-center justify-between gap-2 bg-[#0A0B10]/94 backdrop-blur-md border border-white/15 px-3 sm:px-5 py-2.5 shadow-[0_6px_24px_rgba(0,0,0,0.55)] -skew-x-6">
-          {/* Crisp Crimson Bottom Edge Accent */}
-          <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#E60012]" />
+        <div className="relative flex items-center justify-between gap-2 bg-[#141218]/96 backdrop-blur-md border-[3px] border-[#141218] px-3 sm:px-5 py-2.5 shadow-[6px_6px_0_#FFE600] -skew-x-6">
+          {/* Iconic Persona 4 Golden TV Color-Bar Top Trim */}
+          <div className="absolute top-0 left-0 right-0 h-[4px] p4g-tv-bars" />
 
-          {/* Left: Pixel Status Chip */}
+          {/* Left: P4G Golden Status & Weather Chip */}
           <a
             href="#status"
             onClick={(e) => {
@@ -85,21 +56,21 @@ export const NavbarHUD: React.FC<NavbarHUDProps> = ({
             onMouseEnter={() => sfx.playHover()}
             className="skew-x-6 flex items-center gap-2.5 group focus:outline-none"
           >
-            <span className="inline-flex items-center gap-1.5 bg-[#E60012] text-white font-[family-name:var(--font-pixel)] text-[10px] sm:text-xs px-2.5 py-1.5 border border-white/80 group-hover:bg-[#FF2438] transition-colors">
-              <span className="w-2 h-2 bg-[#00D8FF] inline-block animate-pixel-blink" />
+            <span className="inline-flex items-center gap-1.5 bg-[#FFE600] text-[#141218] font-[family-name:var(--font-pixel)] text-[10px] sm:text-xs px-2.5 py-1.5 border-2 border-[#141218] shadow-[3px_3px_0_#FF2E88] group-hover:-translate-y-0.5 transition-transform">
+              <span className="w-2 h-2 bg-[#4CE64C] border border-[#141218] inline-block animate-pixel-blink" />
               {portfolioData.hud.levelBadge}
             </span>
             <div className="hidden sm:flex flex-col leading-none">
-              <span className="font-[family-name:var(--font-pixel)] text-[9px] text-[#00D8FF] tracking-widest">
-                // {portfolioData.hud.statusText}
+              <span className="font-[family-name:var(--font-pixel)] text-[8px] text-[#FFE600] tracking-widest">
+                SUNNY // {portfolioData.hud.statusText}
               </span>
-              <span className="font-[family-name:var(--font-tactical)] text-xs font-bold text-slate-300 tracking-widest mt-1">
+              <span className="font-[family-name:var(--font-tactical)] text-xs font-bold text-[#FFFDF5] tracking-widest mt-1">
                 {portfolioData.hud.codename}
               </span>
             </div>
           </a>
 
-          {/* Center: Skewed Persona Navigation */}
+          {/* Center: Playful P4G Skewed Navigation */}
           <nav
             aria-label="Primary HUD Navigation"
             className="hidden md:flex items-center gap-1.5 skew-x-6"
@@ -118,32 +89,32 @@ export const NavbarHUD: React.FC<NavbarHUDProps> = ({
                     setHoveredId(item.id);
                     sfx.playHover();
                   }}
-                  className="relative px-4 py-2 font-[family-name:var(--font-display)] text-base lg:text-lg tracking-wider text-white cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00D8FF]"
+                  className="relative px-4 py-1.5 font-[family-name:var(--font-display)] text-base lg:text-lg tracking-wider cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFE600]"
                 >
                   {isHighlighted && (
                     <motion.span
-                      layoutId="persona-nav-plate"
-                      transition={{ type: 'spring', stiffness: 520, damping: 28 }}
-                      className={`absolute inset-0 -z-10 clip-p5-tag ${
+                      layoutId="p4g-nav-plate"
+                      transition={{ type: 'spring', stiffness: 520, damping: 26 }}
+                      className={`absolute inset-0 -z-10 clip-p4-tag ${
                         hoveredId === item.id && !isActive
-                          ? 'bg-white/12 border border-[#00D8FF]/60 -rotate-1'
-                          : 'bg-[#E60012] rotate-1'
+                          ? 'bg-[#00D4FF] -rotate-2'
+                          : 'bg-[#FFE600] rotate-1'
                       }`}
                     />
                   )}
                   <span
                     className={`relative z-10 transition-colors ${
-                      hoveredId === item.id && !isActive ? 'text-[#00D8FF]' : 'text-white'
+                      isHighlighted ? 'text-[#141218]' : 'text-[#FFFDF5]'
                     }`}
                   >
-                    {renderRansomLabel(item.label, item.highlightIndex, isActive)}
+                    {item.label}
                   </span>
                 </button>
               );
             })}
           </nav>
 
-          {/* Right: Unified Utility Toggles (CRT / BGM / SFX) + Mobile Menu */}
+          {/* Right: CRT / BGM / SFX Retro Arcade Toggles */}
           <div className="skew-x-6 flex items-center gap-1.5 sm:gap-2">
             <button
               type="button"
@@ -153,10 +124,10 @@ export const NavbarHUD: React.FC<NavbarHUDProps> = ({
               }}
               onMouseEnter={() => sfx.playHover()}
               title="Toggle CRT Scanlines"
-              className={`hidden sm:inline-flex items-center gap-1.5 font-[family-name:var(--font-pixel)] text-[9px] px-2.5 py-2 border transition-all cursor-pointer ${
+              className={`hidden sm:inline-flex items-center gap-1 font-[family-name:var(--font-pixel)] text-[9px] px-2.5 py-2 border-2 transition-all cursor-pointer ${
                 crtEnabled
-                  ? 'border-[#00D8FF] bg-[#00D8FF]/15 text-[#00D8FF]'
-                  : 'border-white/20 bg-[#111420] text-slate-400 hover:border-white/50 hover:text-white'
+                  ? 'border-[#FFE600] bg-[#FFE600] text-[#141218]'
+                  : 'border-white/30 bg-[#211E2B] text-[#FFFDF5]/80 hover:border-[#FFE600] hover:text-[#FFE600]'
               }`}
             >
               CRT:{crtEnabled ? 'ON' : 'OFF'}
@@ -171,10 +142,10 @@ export const NavbarHUD: React.FC<NavbarHUDProps> = ({
               onMouseEnter={() => sfx.playHover()}
               aria-pressed={bgmPlaying}
               title="Toggle Background Music"
-              className={`inline-flex items-center gap-1.5 font-[family-name:var(--font-pixel)] text-[9px] sm:text-[10px] px-2.5 sm:px-3 py-2 border transition-all cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 font-[family-name:var(--font-pixel)] text-[9px] sm:text-[10px] px-2.5 sm:px-3 py-2 border-2 transition-all cursor-pointer ${
                 bgmPlaying
-                  ? 'border-[#00D8FF] bg-[#00D8FF]/15 text-[#00D8FF]'
-                  : 'border-white/20 bg-[#111420] text-slate-300 hover:border-[#00D8FF]/70 hover:text-[#00D8FF]'
+                  ? 'border-[#00D4FF] bg-[#00D4FF] text-[#141218] shadow-[2px_2px_0_#FFE600]'
+                  : 'border-white/30 bg-[#211E2B] text-[#FFFDF5] hover:border-[#00D4FF] hover:text-[#00D4FF]'
               }`}
             >
               <PixelMusicIcon playing={bgmPlaying} className="w-3.5 h-3.5" />
@@ -187,10 +158,10 @@ export const NavbarHUD: React.FC<NavbarHUDProps> = ({
               onMouseEnter={() => sfx.playHover()}
               aria-pressed={sfxEnabled}
               title="Toggle 8-Bit Sound Effects"
-              className={`inline-flex items-center gap-1.5 font-[family-name:var(--font-pixel)] text-[9px] sm:text-[10px] px-2.5 sm:px-3 py-2 border transition-all cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 font-[family-name:var(--font-pixel)] text-[9px] sm:text-[10px] px-2.5 sm:px-3 py-2 border-2 transition-all cursor-pointer ${
                 sfxEnabled
-                  ? 'border-[#00D8FF] bg-[#00D8FF]/15 text-[#00D8FF]'
-                  : 'border-white/20 bg-[#111420] text-slate-300 hover:border-[#00D8FF]/70 hover:text-[#00D8FF]'
+                  ? 'border-[#4CE64C] bg-[#4CE64C] text-[#141218] shadow-[2px_2px_0_#FFE600]'
+                  : 'border-white/30 bg-[#211E2B] text-[#FFFDF5] hover:border-[#4CE64C] hover:text-[#4CE64C]'
               }`}
             >
               <PixelSoundIcon muted={!sfxEnabled} className="w-3.5 h-3.5" />
@@ -204,7 +175,7 @@ export const NavbarHUD: React.FC<NavbarHUDProps> = ({
                 sfx.playSelect();
                 setMobileOpen((v) => !v);
               }}
-              className="md:hidden font-[family-name:var(--font-pixel)] text-[10px] px-2.5 py-2 border border-white/25 bg-[#111420] text-white hover:border-[#00D8FF] cursor-pointer"
+              className="md:hidden font-[family-name:var(--font-pixel)] text-[10px] px-2.5 py-2 border-2 border-[#FFE600] bg-[#FFE600] text-[#141218] cursor-pointer"
               aria-label="Toggle Navigation Menu"
             >
               {mobileOpen ? 'X' : 'MENU'}
@@ -217,7 +188,7 @@ export const NavbarHUD: React.FC<NavbarHUDProps> = ({
           <motion.div
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
-            className="md:hidden mt-2 bg-[#111420]/98 border border-white/20 p-3 shadow-comic-dark flex flex-col gap-2"
+            className="md:hidden mt-2 bg-[#141218] border-[3px] border-[#FFE600] p-3 shadow-p4-ink flex flex-col gap-2"
           >
             {portfolioData.hud.navItems.map((item) => {
               const isActive = activeSection === item.id;
@@ -226,10 +197,10 @@ export const NavbarHUD: React.FC<NavbarHUDProps> = ({
                   key={item.id}
                   type="button"
                   onClick={() => handleNavClick(item.id)}
-                  className={`text-left px-3 py-2 font-[family-name:var(--font-display)] text-lg tracking-wider clip-p5-tag cursor-pointer ${
+                  className={`text-left px-3 py-2 font-[family-name:var(--font-display)] text-lg tracking-wider clip-p4-tag cursor-pointer ${
                     isActive
-                      ? 'bg-[#E60012] text-white'
-                      : 'bg-[#161B2C] text-slate-200 hover:text-[#00D8FF]'
+                      ? 'bg-[#FFE600] text-[#141218]'
+                      : 'bg-[#211E2B] text-[#FFFDF5] hover:bg-[#00D4FF] hover:text-[#141218]'
                   }`}
                 >
                   {item.label}

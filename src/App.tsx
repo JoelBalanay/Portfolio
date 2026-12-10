@@ -6,6 +6,7 @@ import { CertificationsVault } from './components/CertificationsVault';
 import { HeroStatus } from './components/HeroStatus';
 import { IntroSlash } from './components/IntroSlash';
 import { NavbarHUD } from './components/NavbarHUD';
+import { SectionTransition } from './components/SectionTransition';
 
 const SECTION_IDS = ['status', 'capabilities', 'certifications', 'calling-card'];
 
@@ -40,8 +41,8 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-halftone text-white selection:bg-[#FF1E2D] selection:text-white">
-        {/* Opening Slash Cut-In */}
+      <div className="relative min-h-screen text-[#141218] selection:bg-[#FF2E88] selection:text-white">
+        {/* Persona 4 Golden TV Channel Opening Cut-In */}
         <IntroSlash />
 
         {/* Optional CRT Scanlines Overlay */}
@@ -52,21 +53,44 @@ export function App() {
           />
         )}
 
-        {/* Skewed Persona HUD Top Navigation */}
+        {/* Skewed P4G HUD Top Navigation */}
         <NavbarHUD
           activeSection={activeSection}
           crtEnabled={crtEnabled}
           onToggleCrt={() => setCrtEnabled((prev) => !prev)}
         />
 
-        {/* Main Content Sections */}
+        {/* 4 Distinct Pixel-Art RPG Worlds Connected by Explosive TV Scroll Transitions */}
         <main>
           <HeroStatus />
+
+          <SectionTransition
+            callout="NEXT FLOOR!"
+            stageLabel="STAGE 02"
+            title="ENTERING THE TV WORLD"
+            direction="left"
+          />
+
           <CapabilitiesRadar />
+
+          <SectionTransition
+            callout="ALL-OUT!"
+            stageLabel="STAGE 03"
+            title="VELVET TROPHY VAULT"
+            direction="right"
+          />
+
           <CertificationsVault />
+
+          <SectionTransition
+            callout="ON AIR!"
+            stageLabel="STAGE 04"
+            title="MIDNIGHT BROADCAST"
+            direction="left"
+          />
         </main>
 
-        {/* Calling Card / P3R Terminal Footer */}
+        {/* Inaba Sunset Calling Card / Social Links Footer */}
         <CallingCardFooter />
       </div>
     </MotionConfig>

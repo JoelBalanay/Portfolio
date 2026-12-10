@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Check, Copy, Send } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 import { sfx } from '../utils/sfx';
+import { InabaSunsetBg } from './PixelBackgrounds';
 import { PixelMaskBadge, PixelStar } from './PixelSprites';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -21,16 +22,16 @@ export const CallingCardFooter: React.FC = () => {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         bannerRef.current,
-        { x: -100, opacity: 0, skewX: -14 },
+        { x: -120, opacity: 0, rotate: -6 },
         {
           x: 0,
           opacity: 1,
-          skewX: -6,
+          rotate: -1.5,
           duration: 0.65,
-          ease: 'power4.out',
+          ease: 'back.out(1.6)',
           scrollTrigger: {
             trigger: bannerRef.current,
-            start: 'top 85%',
+            start: 'top 86%',
             once: true,
           },
         },
@@ -54,82 +55,90 @@ export const CallingCardFooter: React.FC = () => {
     <footer
       id="calling-card"
       ref={sectionRef}
-      className="relative pt-20 pb-14 overflow-hidden border-t border-white/10"
+      className="relative isolate pt-20 pb-14 overflow-hidden text-[#FFFDF5]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Unified Scroll Cut-In Banner */}
+      {/* Animated Pixelated Inaba Sunset Broadcast Background */}
+      <InabaSunsetBg />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Explosive P4G Section Banner */}
         <div ref={bannerRef} className="mb-12">
-          <div className="relative inline-block bg-[#E60012] border border-white/80 px-7 sm:px-10 pt-6 pb-5 clip-slash-banner shadow-comic-dark">
-            <div className="font-[family-name:var(--font-pixel)] text-[9px] sm:text-[10px] text-white/90 tracking-widest mb-1">
+          <div className="relative inline-block bg-[#FFE600] text-[#141218] border-[3px] border-[#141218] px-7 sm:px-10 pt-6 pb-5 clip-p4-banner shadow-[8px_8px_0_#141218]">
+            <div className="font-[family-name:var(--font-pixel)] text-[9px] sm:text-[10px] text-[#2244C8] tracking-widest mb-1">
               {callingCard.bannerCode}
             </div>
-            <h2 className="font-[family-name:var(--font-display)] text-4xl sm:text-6xl text-white tracking-wider uppercase drop-shadow-[3px_3px_0_#0A0B10]">
+            <h2 className="font-[family-name:var(--font-display)] text-4xl sm:text-6xl text-[#141218] tracking-wider uppercase drop-shadow-[3px_3px_0_#FFFDF5]">
               {callingCard.bannerTitle}
             </h2>
-            <p className="font-[family-name:var(--font-tactical)] text-xs sm:text-sm font-bold text-white/90 tracking-[0.2em] uppercase mt-1">
+            <p className="font-[family-name:var(--font-tactical)] text-xs sm:text-sm font-extrabold text-[#141218]/90 tracking-[0.18em] uppercase mt-1">
               {callingCard.bannerSub}
             </p>
           </div>
         </div>
 
-        {/* Split Layout: Persona 5 Calling Card (Left) + Clean Tactical Terminal (Right) */}
+        {/* Split Layout: Vibrant P4G Golden Broadcast Card + Retro Comms Terminal */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* Signature Crimson Calling Card */}
+          {/* Golden Broadcast Calling Card */}
           <motion.div
-            initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 24, rotate: -1 }}
-            whileInView={{ opacity: 1, y: 0, rotate: -0.5 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ type: 'spring', stiffness: 240, damping: 20 }}
-            className="lg:col-span-7 relative bg-[#D90416] border-2 border-white/90 p-6 sm:p-9 clip-calling-card shadow-[8px_8px_0_#050609] bg-halftone-crimson"
+            initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 32, rotate: -2 }}
+            whileInView={{ opacity: 1, y: 0, rotate: -0.6 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ type: 'spring', stiffness: 260, damping: 18 }}
+            className="lg:col-span-7 relative bg-[#FFE600] text-[#141218] border-4 border-[#141218] p-6 sm:p-9 clip-jagged-card shadow-[10px_10px_0_#141218] bg-halftone-dark"
           >
-            <div className="flex items-center justify-between gap-4 border-b border-white/30 pb-4 mb-5">
+            {/* TV Color Bar Strip */}
+            <div className="h-2.5 w-full p4g-tv-bars border-2 border-[#141218] mb-5" />
+
+            <div className="flex items-center justify-between gap-4 border-b-2 border-[#141218]/30 pb-4 mb-5">
               <div className="flex items-center gap-3">
-                <div className="bg-[#0A0B10] p-2 border border-white/80 -rotate-2">
+                <div className="bg-[#141218] p-2 border-2 border-[#141218] -rotate-2">
                   <PixelMaskBadge className="w-11 h-7" />
                 </div>
-                <span className="font-[family-name:var(--font-pixel)] text-[10px] text-white tracking-widest">
-                  OFFICIAL NOTICE
+                <span className="font-[family-name:var(--font-pixel)] text-[10px] text-[#141218] tracking-widest">
+                  MIDNIGHT BROADCAST
                 </span>
               </div>
-              <PixelStar className="w-5 h-5" color="#FFFFFF" />
+              <PixelStar className="w-6 h-6" color="#FF2E88" />
             </div>
 
             <h3 className="font-[family-name:var(--font-display)] text-3xl sm:text-4xl tracking-wider uppercase leading-tight mb-4">
-              <span className="bg-[#0A0B10] text-white px-3 py-1 inline-block -rotate-1">
+              <span className="bg-[#141218] text-[#FFE600] px-3 py-1 inline-block -rotate-1 shadow-[4px_4px_0_#FF2E88]">
                 {callingCard.cardHeading}
               </span>
             </h3>
 
-            <p className="text-sm sm:text-base text-slate-100 font-medium leading-relaxed bg-[#0A0B10]/85 p-4 border-l-4 border-white">
+            <p className="text-sm sm:text-base text-[#141218] font-semibold leading-relaxed bg-[#FFFDF5] p-4 border-[3px] border-[#141218] shadow-[4px_4px_0_#141218]">
               {callingCard.cardBody}
             </p>
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-              <span className="font-[family-name:var(--font-display)] text-2xl text-white tracking-widest drop-shadow-[2px_2px_0_#0A0B10]">
+              <span className="font-[family-name:var(--font-display)] text-2xl text-[#141218] tracking-widest drop-shadow-[2px_2px_0_#FFFDF5]">
                 {callingCard.signature}
               </span>
 
               <div className="flex flex-wrap gap-3">
-                <a
+                <motion.a
                   href={`mailto:${callingCard.email}`}
+                  whileHover={prefersReduced ? undefined : { scale: 1.05, y: -2 }}
+                  whileTap={prefersReduced ? undefined : { scale: 0.96 }}
                   onClick={() => sfx.playSelect()}
                   onMouseEnter={() => sfx.playHover()}
-                  className="inline-flex items-center gap-2 bg-white text-[#0A0B10] font-[family-name:var(--font-display)] text-lg tracking-wider px-5 py-2.5 -skew-x-12 shadow-[4px_4px_0_#0A0B10] hover:bg-[#00D8FF] transition-colors"
+                  className="inline-flex items-center gap-2 bg-[#141218] text-[#FFE600] font-[family-name:var(--font-display)] text-lg tracking-wider px-5 py-2.5 -skew-x-12 border-2 border-[#141218] shadow-[4px_4px_0_#FF2E88] hover:bg-[#FF2E88] hover:text-white transition-colors"
                 >
                   <Send className="w-4 h-4 skew-x-12" />
                   <span className="skew-x-12">DISPATCH EMAIL</span>
-                </a>
+                </motion.a>
 
                 <button
                   type="button"
                   onClick={handleCopyEmail}
                   onMouseEnter={() => sfx.playHover()}
-                  className="inline-flex items-center gap-2 bg-[#0A0B10] text-white font-[family-name:var(--font-pixel)] text-[9px] px-4 py-2.5 -skew-x-12 border border-white/70 hover:border-[#00D8FF] hover:text-[#00D8FF] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 bg-[#FFFDF5] text-[#141218] font-[family-name:var(--font-pixel)] text-[9px] px-4 py-2.5 -skew-x-12 border-2 border-[#141218] shadow-[4px_4px_0_#141218] hover:bg-[#00D4FF] transition-colors cursor-pointer"
                 >
                   {copied ? (
                     <>
-                      <Check className="w-3.5 h-3.5 skew-x-12 text-[#00D8FF]" />
-                      <span className="skew-x-12 text-[#00D8FF]">COPIED!</span>
+                      <Check className="w-3.5 h-3.5 skew-x-12" />
+                      <span className="skew-x-12">COPIED!</span>
                     </>
                   ) : (
                     <>
@@ -142,70 +151,78 @@ export const CallingCardFooter: React.FC = () => {
             </div>
           </motion.div>
 
-          {/* Cohesive Tactical Comms Terminal */}
+          {/* Retro RPG Comms Terminal */}
           <motion.div
-            initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 24 }}
+            initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 32 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ type: 'spring', stiffness: 240, damping: 22, delay: 0.1 }}
-            className="lg:col-span-5 bg-[#111420] border border-white/15 p-6 clip-jagged-card shadow-comic-dark flex flex-col justify-between"
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ type: 'spring', stiffness: 260, damping: 20, delay: 0.1 }}
+            className="lg:col-span-5 bg-[#141218] border-4 border-[#141218] p-6 clip-jagged-card shadow-[8px_8px_0_#00D4FF] flex flex-col justify-between"
           >
             <div>
-              <div className="flex items-center justify-between border-b border-white/12 pb-3 mb-4">
-                <span className="font-[family-name:var(--font-pixel)] text-[9px] text-[#00D8FF]">
-                  TACTICAL COMMS TERMINAL
+              <div className="flex items-center justify-between border-b-2 border-[#FFE600]/40 pb-3 mb-4">
+                <span className="font-[family-name:var(--font-pixel)] text-[9px] text-[#FFE600]">
+                  SOCIAL LINKS // COMMS
                 </span>
-                <span className="w-2.5 h-2.5 bg-[#00D8FF] animate-pixel-blink" />
+                <span className="w-2.5 h-2.5 bg-[#4CE64C] animate-pixel-blink" />
               </div>
 
-              <p className="font-[family-name:var(--font-retro)] text-xl text-slate-300 tracking-wider mb-5">
+              <p className="font-[family-name:var(--font-retro)] text-xl text-[#00D4FF] tracking-wider mb-5">
                 {callingCard.terminalPrompt}
               </p>
 
               <div className="space-y-3">
-                {callingCard.socials.map((item) => (
-                  <a
-                    key={item.id}
-                    href={item.href}
-                    target={item.href.startsWith('http') ? '_blank' : undefined}
-                    rel={item.href.startsWith('http') ? 'noreferrer' : undefined}
-                    onClick={() => sfx.playSelect()}
-                    onMouseEnter={() => sfx.playHover()}
-                    className="group flex items-center justify-between gap-3 bg-[#161B2C] border border-white/15 hover:border-[#00D8FF]/80 hover:bg-[#00D8FF]/10 px-4 py-3 -skew-x-6 transition-all"
-                  >
-                    <div className="skew-x-6">
-                      <div className="font-[family-name:var(--font-pixel)] text-[8px] text-[#00D8FF]">
-                        {item.label}
+                {callingCard.socials.map((item, idx) => {
+                  const hoverBgs = [
+                    'hover:bg-[#FFE600] hover:text-[#141218]',
+                    'hover:bg-[#00D4FF] hover:text-[#141218]',
+                    'hover:bg-[#4CE64C] hover:text-[#141218]',
+                    'hover:bg-[#FF2E88] hover:text-white',
+                  ];
+                  return (
+                    <a
+                      key={item.id}
+                      href={item.href}
+                      target={item.href.startsWith('http') ? '_blank' : undefined}
+                      rel={item.href.startsWith('http') ? 'noreferrer' : undefined}
+                      onClick={() => sfx.playSelect()}
+                      onMouseEnter={() => sfx.playHover()}
+                      className={`group flex items-center justify-between gap-3 bg-[#211E2B] text-[#FFFDF5] border-2 border-[#FFFDF5]/25 px-4 py-3 -skew-x-6 transition-all ${hoverBgs[idx % hoverBgs.length]}`}
+                    >
+                      <div className="skew-x-6">
+                        <div className="font-[family-name:var(--font-pixel)] text-[8px] opacity-80">
+                          {item.label}
+                        </div>
+                        <div className="font-[family-name:var(--font-tactical)] font-bold text-sm sm:text-base mt-0.5">
+                          {item.handle}
+                        </div>
                       </div>
-                      <div className="font-[family-name:var(--font-tactical)] font-bold text-sm sm:text-base text-white mt-0.5">
-                        {item.handle}
-                      </div>
-                    </div>
-                    <span className="skew-x-6 font-[family-name:var(--font-pixel)] text-[10px] text-slate-400 group-hover:text-[#00D8FF] group-hover:translate-x-1 transition-all">
-                      &gt;&gt;
-                    </span>
-                  </a>
-                ))}
+                      <span className="skew-x-6 font-[family-name:var(--font-pixel)] text-[10px] group-hover:translate-x-1 transition-transform">
+                        &gt;&gt;
+                      </span>
+                    </a>
+                  );
+                })}
               </div>
             </div>
 
-            <div className="mt-6 pt-4 border-t border-white/12 font-[family-name:var(--font-pixel)] text-[8px] text-slate-400 flex items-center justify-between">
-              <span>SIGNAL: 100%</span>
-              <span>PORT: 8080 // 8-BIT</span>
+            <div className="mt-6 pt-4 border-t border-white/15 font-[family-name:var(--font-pixel)] text-[8px] text-[#FFE600]/80 flex items-center justify-between">
+              <span>SOCIAL LINK: MAX</span>
+              <span>INABA // 8-BIT</span>
             </div>
           </motion.div>
         </div>
 
         {/* Bottom Colophon */}
-        <div className="mt-14 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-          <p className="font-[family-name:var(--font-pixel)] text-[8px] sm:text-[9px] text-slate-400 leading-relaxed">
+        <div className="mt-14 pt-6 border-t-2 border-[#141218]/40 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+          <p className="font-[family-name:var(--font-pixel)] text-[8px] sm:text-[9px] text-[#FFFDF5] bg-[#141218]/80 px-3 py-1.5 leading-relaxed">
             {callingCard.footerNote}
           </p>
           <a
             href="#status"
             onClick={() => sfx.playSelect()}
             onMouseEnter={() => sfx.playHover()}
-            className="font-[family-name:var(--font-pixel)] text-[9px] text-[#00D8FF] hover:text-white shrink-0"
+            className="font-[family-name:var(--font-pixel)] text-[9px] bg-[#FFE600] text-[#141218] border-2 border-[#141218] px-3 py-1.5 shadow-[3px_3px_0_#141218] hover:bg-[#00D4FF] shrink-0"
           >
             ^ BACK TO TOP
           </a>
