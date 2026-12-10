@@ -149,10 +149,10 @@ export const portfolioData: PortfolioData = {
       { label: 'LOCATION', value: 'LAS PIÑAS, METRO MANILA', accent: 'cyan' },
       { label: 'EDUCATION', value: 'DLSU MANILA • BSIT (2026)', accent: 'gold' },
     ],
-    loreTitle: 'CHARACTER LORE // DOSSIER & MISSION LOG',
+    loreTitle: 'ABOUT ME',
     loreParagraphs: [
-      'Proven track record leading frontend engineering and full-stack architecture for the AdRIC Asset Management System (DLSU CCS Capstone)—building QR code tagging workflows and multi-lab inventory analytics with React.js, Tailwind CSS, Shadcn UI, TanStack Query, Node.js, Express, Prisma, and MySQL.',
-      'Lead Researcher for "Flight Safety Narratives," an empirical Python NLP & text-mining framework analyzing global aviation incident datasets (1908–2026) for Southeast Asian regulators, alongside systems analysis (Essentiels Manila), UI/UX design (Archex DLSU Arrows Express), ITIL 4 consulting (URC), and active membership in DLSU Nihon Kenkyuu Kai (NKK).',
+      'I am Joel Pilapil Balanay II, a fourth-year Bachelor of Science in Information Technology student at De La Salle University – Manila (College of Computer Studies, graduating August 2026). I build full-stack web applications, cloud infrastructure on AWS, Cisco enterprise networks, and cyber defense workflows—recently leading frontend engineering and contributing to the full-stack architecture of the AdRIC Asset Management System capstone using React.js, Tailwind CSS, Shadcn UI, TanStack Query, Node.js, Express, Prisma, and MySQL.',
+      'Beyond web engineering, I enjoy turning complex operational and safety data into actionable systems. I served as Lead Researcher for "Flight Safety Narratives," a Python NLP and text-mining study analyzing global aviation incident datasets (1908–2026) for Southeast Asian regulators, earned distinction as a DLSU Certified Cyber Defense Analyst (DLSU-CCDA), worked on systems analysis (Essentiels Manila), UI/UX design (Archex), and ITIL 4 consulting (URC), and stay active on campus as a member of DLSU Nihon Kenkyuu Kai (NKK).',
     ],
     primaryCta: { label: 'INSPECT LOADOUT', href: '#capabilities' },
     secondaryCta: { label: 'SEND CALLING CARD', href: '#calling-card' },
