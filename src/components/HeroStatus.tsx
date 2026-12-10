@@ -203,19 +203,19 @@ export const HeroStatus: React.FC = () => {
                 </div>
 
                 {/* Avatar Frame */}
-                <div className="relative mx-auto w-56 sm:w-64 aspect-[94/128] bg-[#0B132B] border-4 border-[#00E5FF] p-1.5 shadow-[6px_6px_0_#E60012] overflow-hidden flex items-center justify-center">
+                <div className="relative mx-auto w-52 h-52 sm:w-56 sm:h-56 bg-[#0B132B] border-4 border-[#00E5FF] p-1 shadow-[6px_6px_0_#E60012] overflow-hidden flex items-center justify-center">
                   <motion.div
                     animate={prefersReduced ? undefined : { y: [0, -3, 0] }}
                     transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
                     className="relative z-10 w-full h-full"
                   >
-                    <PixelAvatar className="w-full h-full drop-shadow-[0_0_12px_rgba(0,229,255,0.3)]" />
+                    <PixelAvatar className="w-full h-full" />
                   </motion.div>
                   {/* Corner Pixel Markers */}
-                  <span className="absolute top-2.5 left-2.5 z-20 bg-[#0A0A0E]/85 px-1.5 py-0.5 font-[family-name:var(--font-pixel)] text-[7px] text-[#FFD700]">
+                  <span className="absolute top-2 left-2 z-20 bg-[#0A0A0E]/85 px-1.5 py-0.5 font-[family-name:var(--font-pixel)] text-[7px] text-[#FFD700]">
                     P5×P3R
                   </span>
-                  <span className="absolute bottom-2.5 right-2.5 z-20 bg-[#0A0A0E]/85 px-1.5 py-0.5 font-[family-name:var(--font-pixel)] text-[7px] text-[#00E5FF]">
+                  <span className="absolute bottom-2 right-2 z-20 bg-[#0A0A0E]/85 px-1.5 py-0.5 font-[family-name:var(--font-pixel)] text-[7px] text-[#00E5FF]">
                     8-BIT
                   </span>
                 </div>

@@ -1,20 +1,17 @@
 import React from 'react';
-import {
-  PIXEL_AVATAR_HEIGHT,
-  PIXEL_AVATAR_LAYERS,
-  PIXEL_AVATAR_WIDTH,
-} from '../data/pixelAvatarSvg';
+import { PIXEL_AVATAR_LAYERS } from '../data/pixelAvatarSvg';
 import type { PixelSkillIconId, TrophyRarity } from '../data/portfolioData';
 
 /**
  * Crisp inline SVG recreation of Joel Pilapil Balanay II's 8-bit pixel-art portrait
- * Rendered on an exact 94x128 pixel grid with zero external image dependencies.
+ * Tightly cropped to the subject (head, shoulders, suit & tie) on a crisp pixel grid.
  */
 export const PixelAvatar: React.FC<{ className?: string }> = ({
   className = 'w-full h-full',
 }) => (
   <svg
-    viewBox={`0 0 ${PIXEL_AVATAR_WIDTH} ${PIXEL_AVATAR_HEIGHT}`}
+    viewBox="6 23 82 86"
+    preserveAspectRatio="xMidYMid slice"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
     className={`pixel-art ${className}`}
