@@ -83,6 +83,9 @@ export interface PortfolioData {
     quickStats: QuickStat[];
     loreTitle: string;
     loreParagraphs: string[];
+    favoriteGame: string;
+    gamesList: string[];
+    malLink: { label: string; handle: string; url: string };
     primaryCta: { label: string; href: string };
     secondaryCta: { label: string; href: string };
   };
@@ -151,9 +154,25 @@ export const portfolioData: PortfolioData = {
     ],
     loreTitle: 'ABOUT ME',
     loreParagraphs: [
-      'I am Joel Pilapil Balanay II, a fourth-year Bachelor of Science in Information Technology student at De La Salle University – Manila (College of Computer Studies, graduating August 2026). I build full-stack web applications, cloud infrastructure on AWS, Cisco enterprise networks, and cyber defense workflows—recently leading frontend engineering and contributing to the full-stack architecture of the AdRIC Asset Management System capstone using React.js, Tailwind CSS, Shadcn UI, TanStack Query, Node.js, Express, Prisma, and MySQL.',
-      'Beyond web engineering, I enjoy turning complex operational and safety data into actionable systems. I served as Lead Researcher for "Flight Safety Narratives," a Python NLP and text-mining study analyzing global aviation incident datasets (1908–2026) for Southeast Asian regulators, earned distinction as a DLSU Certified Cyber Defense Analyst (DLSU-CCDA), worked on systems analysis (Essentiels Manila), UI/UX design (Archex), and ITIL 4 consulting (URC), and stay active on campus as a member of DLSU Nihon Kenkyuu Kai (NKK).',
+      'Outside of coding, cloud labs, and cybersecurity, I love unwinding with story-driven RPGs, action games, and competitive matches with friends. Persona 4 Golden is my all-time favorite game (I am completely obsessed with it), and it is a huge reason this site has a Persona-inspired 8-bit vibe.',
+      'I also love listening to music—especially game soundtracks and chill beats while building projects (try the BGM toggle in the top bar!)—and watching anime in my free time, alongside staying active in Japanese culture initiatives with DLSU Nihon Kenkyuu Kai (NKK).',
     ],
+    favoriteGame: 'Persona 4 Golden',
+    gamesList: [
+      'Metaphor: ReFantazio',
+      'NieR:Automata',
+      'Elden Ring',
+      'Monster Hunter: World',
+      'Wuthering Waves',
+      'League of Legends',
+      'Apex Legends',
+      'Left 4 Dead 2',
+    ],
+    malLink: {
+      label: 'MYANIMELIST',
+      handle: 'Kirizaki_Hishiki',
+      url: 'https://myanimelist.net/profile/Kirizaki_Hishiki',
+    },
     primaryCta: { label: 'INSPECT LOADOUT', href: '#capabilities' },
     secondaryCta: { label: 'SEND CALLING CARD', href: '#calling-card' },
   },

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
+import { ExternalLink } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 import { sfx } from '../utils/sfx';
 import { PixelAvatar, PixelStar } from './PixelSprites';
@@ -269,13 +270,57 @@ export const HeroStatus: React.FC = () => {
             <span className="inline-block skew-x-12">{hero.loreTitle}</span>
           </div>
 
-          <div className="bg-[#0B132B]/90 border-2 border-[#00E5FF]/60 p-6 sm:p-8 clip-jagged-card shadow-[8px_8px_0_#E60012] bg-halftone">
+          <div className="bg-[#0B132B]/90 border-2 border-[#00E5FF]/60 p-6 sm:p-8 clip-jagged-card shadow-[8px_8px_0_#E60012] bg-halftone space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-white/85 leading-relaxed text-sm sm:text-base">
               {hero.loreParagraphs.map((para, idx) => (
                 <p key={idx} className="relative pl-4 border-l-4 border-[#00E5FF]">
                   {para}
                 </p>
               ))}
+            </div>
+
+            {/* Hobbies Strip: Favorite Game, Games I Like & MyAnimeList */}
+            <div className="pt-5 border-t border-white/15 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+              <div className="space-y-3">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="inline-flex items-center gap-1.5 bg-[#FFD700] text-[#0A0A0E] font-[family-name:var(--font-pixel)] text-[9px] px-3 py-1.5 -skew-x-12 shadow-[3px_3px_0_#E60012]">
+                    <span className="skew-x-12">FAV GAME // OBSESSED:</span>
+                    <span className="skew-x-12 font-black">{hero.favoriteGame.toUpperCase()}</span>
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-[family-name:var(--font-pixel)] text-[8px] text-[#00E5FF] mr-1">
+                    PLAYLIST:
+                  </span>
+                  {hero.gamesList.map((game) => (
+                    <span
+                      key={game}
+                      onMouseEnter={() => sfx.playHover()}
+                      className="font-[family-name:var(--font-tactical)] text-xs font-bold tracking-wide px-2.5 py-1 bg-[#0A0A0E]/90 border border-white/25 text-white/90 hover:border-[#00E5FF] hover:text-[#00E5FF] transition-colors"
+                    >
+                      {game}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <a
+                href={hero.malLink.url}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => sfx.playSelect()}
+                onMouseEnter={() => sfx.playHover()}
+                className="inline-flex items-center gap-2.5 self-start lg:self-center shrink-0 bg-[#1E6BFF] text-white font-[family-name:var(--font-display)] text-lg tracking-wider px-5 py-2.5 -skew-x-12 border-2 border-white shadow-[5px_5px_0_#00E5FF] hover:bg-[#00E5FF] hover:text-[#0A0A0E] transition-colors"
+              >
+                <span className="skew-x-12 flex flex-col leading-tight">
+                  <span className="font-[family-name:var(--font-pixel)] text-[7px] opacity-90">
+                    {hero.malLink.label}
+                  </span>
+                  <span>{hero.malLink.handle}</span>
+                </span>
+                <ExternalLink className="w-4 h-4 skew-x-12 shrink-0" />
+              </a>
             </div>
           </div>
         </motion.div>
