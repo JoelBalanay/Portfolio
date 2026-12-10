@@ -144,7 +144,7 @@ export const portfolioData: PortfolioData = {
     roleTag: 'FULL-STACK DEVELOPER // CLOUD & CYBER DEFENSE ANALYST',
     tagline:
       'Fourth-year BS Information Technology student at De La Salle University – Manila specializing in full-stack web engineering, AWS cloud infrastructure, Cisco enterprise networking, and cyber defense operations.',
-    avatarCaption: 'DLSU-CCS // BSIT • AUG 2026',
+    avatarCaption: 'DLSU-CCS // BSIT',
     hp: { current: 999, max: 999 },
     sp: { current: 920, max: 999 },
     quickStats: [
@@ -459,7 +459,7 @@ export const portfolioData: PortfolioData = {
       'Whether you need a full-stack frontend lead, an AWS & Cisco-trained cloud/network engineer, or a certified cyber defense analyst—let us build resilient, high-impact systems together. Reach out via email, phone (09694155906), or any verified channel on the right.',
     signature: '— JOEL PILAPIL BALANAY II',
     email: 'joel_p_balanay@dlsu.edu.ph',
-    terminalPrompt: 'P3R-TERM://JOEL_BALANAY_II > UPLINK_READY_',
+    terminalPrompt: 'CONTACTS',
     socials: [
       {
         id: 'soc-email',
@@ -490,7 +490,6 @@ export const portfolioData: PortfolioData = {
         accent: 'white',
       },
     ],
-    footerNote:
-      'JOEL PILAPIL BALANAY II // DLSU-MANILA BSIT • PHANTOM RELOAD 8-BIT PORTFOLIO',
+    footerNote: 'JOEL PILAPIL BALANAY II // DLSU-MANILA BSIT',
   },
 };
