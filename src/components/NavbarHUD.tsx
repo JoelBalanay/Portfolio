@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { portfolioData } from '../data/portfolioData';
+import { bgm } from '../utils/bgm';
 import { sfx } from '../utils/sfx';
-import { PixelSoundIcon } from './PixelSprites';
+import { PixelMusicIcon, PixelSoundIcon } from './PixelSprites';
 
 interface NavbarHUDProps {
   activeSection: string;
@@ -17,10 +18,16 @@ export const NavbarHUD: React.FC<NavbarHUDProps> = ({
 }) => {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [sfxEnabled, setSfxEnabled] = useState<boolean>(() => sfx.isEnabled());
+  const [bgmPlaying, setBgmPlaying] = useState<boolean>(() => bgm.isPlaying());
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    return sfx.subscribe(setSfxEnabled);
+    const unsubSfx = sfx.subscribe(setSfxEnabled);
+    const unsubBgm = bgm.subscribe(setBgmPlaying);
+    return () => {
+      unsubSfx();
+      unsubBgm();
+    };
   }, []);
 
   const handleNavClick = (id: string) => {
@@ -157,10 +164,30 @@ export const NavbarHUD: React.FC<NavbarHUDProps> = ({
 
             <button
               type="button"
+              onClick={() => {
+                sfx.playSelect();
+                void bgm.toggle();
+              }}
+              onMouseEnter={() => sfx.playHover()}
+              aria-pressed={bgmPlaying}
+              title="Toggle Background Music"
+              className={`inline-flex items-center gap-1.5 font-[family-name:var(--font-pixel)] text-[9px] sm:text-[10px] px-2.5 sm:px-3 py-2 border-2 transition-all cursor-pointer ${
+                bgmPlaying
+                  ? 'border-[#00E5FF] bg-[#00E5FF]/15 text-[#00E5FF] shadow-[3px_3px_0_#E60012]'
+                  : 'border-white/30 bg-[#0B132B] text-white/80 hover:border-[#00E5FF] hover:text-[#00E5FF]'
+              }`}
+            >
+              <PixelMusicIcon playing={bgmPlaying} className="w-3.5 h-3.5" />
+              <span>BGM:{bgmPlaying ? 'ON' : 'OFF'}</span>
+            </button>
+
+            <button
+              type="button"
               onClick={() => sfx.toggle()}
               onMouseEnter={() => sfx.playHover()}
               aria-pressed={sfxEnabled}
-              className={`inline-flex items-center gap-2 font-[family-name:var(--font-pixel)] text-[9px] sm:text-[10px] px-2.5 sm:px-3 py-2 border-2 transition-all cursor-pointer ${
+              title="Toggle 8-Bit Sound Effects"
+              className={`inline-flex items-center gap-1.5 font-[family-name:var(--font-pixel)] text-[9px] sm:text-[10px] px-2.5 sm:px-3 py-2 border-2 transition-all cursor-pointer ${
                 sfxEnabled
                   ? 'border-[#FFD700] bg-[#FFD700]/15 text-[#FFD700] shadow-[3px_3px_0_#E60012]'
                   : 'border-white/30 bg-[#0B132B] text-white/80 hover:border-[#00E5FF] hover:text-[#00E5FF]'

@@ -202,6 +202,31 @@ export const PixelSkillIcon: React.FC<{ icon: PixelSkillIconId; className?: stri
   );
 };
 
+/** 8-bit Music Note Icon for BGM Toggle */
+export const PixelMusicIcon: React.FC<{ playing: boolean; className?: string }> = ({
+  playing,
+  className = 'w-4 h-4',
+}) => (
+  <svg viewBox="0 0 12 12" fill="none" className={`pixel-art ${className}`} aria-hidden="true">
+    <rect x="4" y="2" width="7" height="2" fill={playing ? '#00E5FF' : 'currentColor'} />
+    <rect x="4" y="4" width="1" height="5" fill={playing ? '#00E5FF' : 'currentColor'} />
+    <rect x="10" y="4" width="1" height="4" fill={playing ? '#00E5FF' : 'currentColor'} />
+    <rect x="2" y="8" width="3" height="2" fill={playing ? '#FFD700' : 'currentColor'} />
+    <rect x="8" y="7" width="3" height="2" fill={playing ? '#FFD700' : 'currentColor'} />
+    {!playing && (
+      <>
+        <rect x="1" y="2" width="1" height="1" fill="#FF1E2D" />
+        <rect x="2" y="3" width="1" height="1" fill="#FF1E2D" />
+        <rect x="3" y="4" width="1" height="1" fill="#FF1E2D" />
+        <rect x="5" y="6" width="1" height="1" fill="#FF1E2D" />
+        <rect x="6" y="7" width="1" height="1" fill="#FF1E2D" />
+        <rect x="7" y="8" width="1" height="1" fill="#FF1E2D" />
+        <rect x="8" y="9" width="1" height="1" fill="#FF1E2D" />
+      </>
+    )}
+  </svg>
+);
+
 /** 8-bit Sound Speaker Icon */
 export const PixelSoundIcon: React.FC<{ muted: boolean; className?: string }> = ({
   muted,
